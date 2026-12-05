@@ -11,5 +11,6 @@ export 'src/iap/iap_service.dart';
 export 'src/localization.dart';
 export 'src/remote_config.dart';
 export 'src/storage.dart';
+export 'src/ui/core_banner.dart';
 export 'src/ui/parental_gate.dart';
 export 'src/ui/settings_screens.dart';
