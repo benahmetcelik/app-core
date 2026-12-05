@@ -55,6 +55,7 @@ class CoreSettingsScreen extends StatelessWidget {
             leading: const Icon(Icons.block),
             title: Text(l10n.t('core.remove_ads')),
             subtitle: adsRemoved() ? Text(l10n.t('core.purchased')) : null,
+            trailing: adsRemoved() ? null : Text(iap.priceOf(removeAdsId) ?? '…', key: const Key('price_remove_ads')),
             enabled: !adsRemoved(),
             onTap: () async {
               if (!iap.available && context.mounted) {

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' show ProductDetails;
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<Storage> store() async {
@@ -154,6 +155,16 @@ void main() {
     final l = Localizer(await store());
     await t.pumpWidget(MaterialApp(home: PrivacyScreen(l10n: l)));
     expect(find.text(l.t('core.privacy_body')), findsOneWidget);
+  });
+
+  test('IapService.priceOf is null until products load, then the store price', () async {
+    final e = Entitlements(await store());
+    final iap = IapService(e, productIds: {'x_remove_ads'});
+    expect(iap.priceOf('x_remove_ads'), isNull);
+    iap.products = {
+      'x_remove_ads': ProductDetails(id: 'x_remove_ads', title: 'R', description: 'd', price: r'$2.99', rawPrice: 2.99, currencyCode: 'USD'),
+    };
+    expect(iap.priceOf('x_remove_ads'), r'$2.99');
   });
 }
 

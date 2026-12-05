@@ -15,6 +15,12 @@ class IapService extends ChangeNotifier {
   final Set<String> consumableIds;
   Map<String, ProductDetails> products = {};
   bool available = false;
+
+  /// Called after a consumable (tip) purchase completes.
+  void Function(String id)? onConsumablePurchased;
+
+  /// Localized store price for [id], or null while products are not loaded.
+  String? priceOf(String id) => products[id]?.price;
   StreamSubscription<List<PurchaseDetails>>? _sub;
 
   Future<void> init() async {
@@ -35,6 +41,9 @@ class IapService extends ChangeNotifier {
     for (final p in list) {
       if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
         if (productIds.contains(p.productID)) await entitlements.grant(p.productID);
+        if (p.status == PurchaseStatus.purchased && consumableIds.contains(p.productID)) {
+          onConsumablePurchased?.call(p.productID);
+        }
       }
       if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
     }
