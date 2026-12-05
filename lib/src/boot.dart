@@ -61,6 +61,19 @@ class AppCore {
   static Future<AppCore> boot(AppCoreConfig c, {Storage? storage}) async {
     WidgetsFlutterBinding.ensureInitialized();
     final st = storage ?? await Storage.open();
+    final core = assemble(c, st);
+    // Network-touching work must never block the first frame.
+    Future(() async {
+      await core.remote.refresh();
+      await core.iap.init();
+      await core.ads.init(adsRemoved: core.adsRemoved);
+    });
+    return core;
+  }
+
+  /// Builds every service synchronously WITHOUT touching network, store or ad SDKs.
+  /// [boot] uses it; apps use it in widget tests (no pending timers, no platform channels).
+  static AppCore assemble(AppCoreConfig c, Storage st) {
     final remote = RemoteConfig({...coreRemoteDefaults, ...c.remoteDefaults}, storage: st, url: c.remoteUrl);
     final l10n = Localizer(st, app: c.strings);
     final ent = Entitlements(st, implies: c.implies);
@@ -80,13 +93,6 @@ class AppCore {
         androidRewarded: c.androidRewarded,
         iosRewarded: c.iosRewarded);
     final promo = CrossPromo(selfBundleId: c.bundleId, storage: st);
-    final core = AppCore._(c, st, remote, l10n, ent, iap, policy, ads, promo);
-    // Network-touching work must never block the first frame.
-    Future(() async {
-      await remote.refresh();
-      await iap.init();
-      await ads.init(adsRemoved: core.adsRemoved);
-    });
-    return core;
+    return AppCore._(c, st, remote, l10n, ent, iap, policy, ads, promo);
   }
 }
