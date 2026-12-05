@@ -1,5 +1,8 @@
 ## 0.0.1
 
+## 0.1.4
+- Settings: the Remove ads row shows no trailing text until the store price is loaded (no "…" placeholder).
+
 ## 0.1.3
 - IapService.priceOf(id) (store price string), onConsumablePurchased callback; settings "Remove ads" shows the price ("…" until loaded).
 
