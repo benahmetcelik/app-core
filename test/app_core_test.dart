@@ -166,6 +166,30 @@ void main() {
     };
     expect(iap.priceOf('x_remove_ads'), r'$2.99');
   });
+
+  testWidgets('settings shows no placeholder while the store price is unknown', (t) async {
+    final s = await store();
+    final l = Localizer(s);
+    final iap = IapService(Entitlements(s), productIds: {'x_remove_ads'});
+    await t.pumpWidget(MaterialApp(
+      home: CoreSettingsScreen(
+        l10n: l,
+        iap: iap,
+        ads: AdService(AdPolicy(const AdPolicyConfig(), s)),
+        crossPromo: CrossPromo(selfBundleId: 'x'),
+        removeAdsId: 'x_remove_ads',
+        adsRemoved: () => false,
+      ),
+    ));
+    expect(find.text('…'), findsNothing);
+    expect(find.byKey(const Key('price_remove_ads')), findsNothing);
+    iap.products = {
+      'x_remove_ads': ProductDetails(id: 'x_remove_ads', title: 'R', description: 'd', price: r'$2.99', rawPrice: 2.99, currencyCode: 'USD'),
+    };
+    iap.notifyListeners();
+    await t.pump();
+    expect(find.text(r'$2.99'), findsOneWidget);
+  });
 }
 
 String tester(WidgetTester t) => t.widgetList<Text>(find.byType(Text)).map((e) => e.data ?? '').firstWhere((s) => s.contains(' + '));
