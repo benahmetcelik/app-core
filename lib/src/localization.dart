@@ -60,7 +60,10 @@ class Localizer extends ChangeNotifier {
       'core.store_unavailable': 'Store unavailable',
       'core.privacy_title': 'Privacy',
       'core.privacy_body':
-          'No account, no location, no weather data. Ads are non-personalized. Purchases are handled by the store. Your mixes stay on this device.',
+          'No account and no location. Ads are non-personalized. Purchases are handled by the store. What you create stays on this device.',
+      'core.section_general': 'General',
+      'core.section_purchases': 'Purchases',
+      'core.section_about': 'About',
     },
     'tr': {
       'core.settings': 'Ayarlar',
@@ -80,7 +83,10 @@ class Localizer extends ChangeNotifier {
       'core.store_unavailable': 'Mağaza kullanılamıyor',
       'core.privacy_title': 'Gizlilik',
       'core.privacy_body':
-          'Hesap, konum, hava durumu verisi yok. Reklamlar kişiselleştirilmemiş. Satın alımları mağaza yönetir. Miksleriniz bu cihazda kalır.',
+          'Hesap ve konum yok. Reklamlar kişiselleştirilmemiş. Satın alımları mağaza yönetir. Oluşturduklarınız bu cihazda kalır.',
+      'core.section_general': 'Genel',
+      'core.section_purchases': 'Satın alımlar',
+      'core.section_about': 'Hakkında',
     },
   };
 }

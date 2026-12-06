@@ -36,8 +36,9 @@ class CoreSettingsScreen extends StatelessWidget {
       builder: (context, _) => Scaffold(
         appBar: AppBar(title: Text(l10n.t('core.settings'))),
         body: ListView(children: [
+          SettingsHeader(l10n.t('core.section_general')),
           ListTile(
-            leading: const Icon(Icons.language),
+            leading: const Icon(Icons.language_rounded),
             title: Text(l10n.t('core.language')),
             trailing: DropdownButton<String>(
               key: const Key('lang_dropdown'),
@@ -51,8 +52,10 @@ class CoreSettingsScreen extends StatelessWidget {
             ),
           ),
           ...extra,
+          const Divider(),
+          SettingsHeader(l10n.t('core.section_purchases')),
           ListTile(
-            leading: const Icon(Icons.block),
+            leading: const Icon(Icons.block_rounded),
             title: Text(l10n.t('core.remove_ads')),
             subtitle: adsRemoved() ? Text(l10n.t('core.purchased')) : null,
             // No placeholder text while the store price is unknown (store screenshots, offline devices).
@@ -69,21 +72,23 @@ class CoreSettingsScreen extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.restore),
+            leading: const Icon(Icons.restore_rounded),
             title: Text(l10n.t('core.restore')),
             onTap: () async {
               if (await ParentalGate.ask(context, l10n)) await iap.restore();
             },
           ),
+          const Divider(),
+          SettingsHeader(l10n.t('core.section_about')),
           if (ads.privacyOptionsRequired)
-            ListTile(leading: const Icon(Icons.shield_outlined), title: Text(l10n.t('core.ads_privacy')), onTap: ads.showPrivacyOptions),
+            ListTile(leading: const Icon(Icons.shield_rounded), title: Text(l10n.t('core.ads_privacy')), onTap: ads.showPrivacyOptions),
           ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
+            leading: const Icon(Icons.privacy_tip_rounded),
             title: Text(l10n.t('core.privacy')),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PrivacyScreen(l10n: l10n))),
           ),
           ListTile(
-            leading: const Icon(Icons.apps),
+            leading: const Icon(Icons.apps_rounded),
             title: Text(l10n.t('core.more_apps')),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MoreAppsScreen(l10n: l10n, crossPromo: crossPromo))),
           ),
@@ -91,6 +96,19 @@ class CoreSettingsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small section header in the primary colour (Material 3 settings pattern).
+class SettingsHeader extends StatelessWidget {
+  const SettingsHeader(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 24, 16, 8),
+        child: Text(text,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+      );
 }
 
 class PrivacyScreen extends StatelessWidget {
@@ -101,7 +119,7 @@ class PrivacyScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: Text(l10n.t('core.privacy_title'))),
         body: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l10n.t('core.privacy_body')),
             const SizedBox(height: 20),
@@ -135,7 +153,7 @@ class MoreAppsScreen extends StatelessWidget {
           return ListView(children: [
             for (final g in games)
               ListTile(
-                leading: Image.network(g.icon, width: 44, height: 44, errorBuilder: (_, _, _) => const Icon(Icons.games)),
+                leading: Image.network(g.icon, width: 44, height: 44, errorBuilder: (_, _, _) => const Icon(Icons.games_rounded)),
                 title: Text(g.titleFor(l10n.code)),
                 subtitle: Text(g.taglineFor(l10n.code)),
                 onTap: () {
